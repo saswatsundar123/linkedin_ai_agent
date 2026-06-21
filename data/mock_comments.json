@@ -1,0 +1,66 @@
+[
+  {
+    "id": "mc_001",
+    "author": "Dr. Priya Sharma",
+    "role": "Dean of Academics, JECRC University",
+    "text": "This is exactly what we've been struggling with. Our campus newsletter hasn't been consistent for years. How does CampusKatha help with editorial continuity?",
+    "timestamp": "2h ago",
+    "pillar_match": "Problem Awareness"
+  },
+  {
+    "id": "mc_002",
+    "author": "Rajesh Mehta",
+    "role": "Faculty Coordinator, NIT Patna",
+    "text": "Interesting perspective! We recently started a student-run paper but the quality is inconsistent. Any tips for maintaining editorial standards?",
+    "timestamp": "5h ago",
+    "pillar_match": "Student Journalism"
+  },
+  {
+    "id": "mc_003",
+    "author": "Ananya Iyer",
+    "role": "Student Editor, IIT Bombay Insight",
+    "text": "This resonates so much! Our campus paper struggles to get administration buy-in. They see it as a distraction, not an asset.",
+    "timestamp": "1d ago",
+    "pillar_match": "Institutional Branding"
+  },
+  {
+    "id": "mc_004",
+    "author": "Prof. K. Venkataraman",
+    "role": "Director, IIIT Hyderabad",
+    "text": "We invested in a digital bulletin board but student engagement dropped after the first month. The problem isn't technology -- it's editorial strategy.",
+    "timestamp": "3h ago",
+    "pillar_match": "Future of Campus Communication"
+  },
+  {
+    "id": "mc_005",
+    "author": "Meera Nair",
+    "role": "Media Club President, Christ University",
+    "text": "Can you share more about how campus newspapers can go beyond announcements and actually drive a community culture?",
+    "timestamp": "7h ago",
+    "pillar_match": "Campus Success Stories"
+  },
+  {
+    "id": "mc_006",
+    "author": "Siddharth Joshi",
+    "role": "Marketing Head, Amity University",
+    "text": "Branding through student voices is underrated. We've seen a 30% increase in alumni engagement since launching our campus paper.",
+    "timestamp": "12h ago",
+    "pillar_match": "Institutional Branding"
+  },
+  {
+    "id": "mc_007",
+    "author": "Dr. Fatima Khan",
+    "role": "Vice Chancellor, Jamia Millia Islamia",
+    "text": "How do you handle sensitive topics in a campus newspaper? We worry about editorial control vs. student freedom of expression.",
+    "timestamp": "2d ago",
+    "pillar_match": "Student Journalism"
+  },
+  {
+    "id": "mc_008",
+    "author": "Vikram Patel",
+    "role": "EdTech Consultant, Deloitte India",
+    "text": "Great insight. Most edtech products focus on classrooms but ignore the communication layer. Campus media is a huge untapped space.",
+    "timestamp": "4h ago",
+    "pillar_match": "CampusKatha Product Education"
+  }
+]

@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CampusKatha -- Feed Preview</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f3f2ef; --surface: #ffffff;
+    --border: #e0dfdc; --text: #000000; --text-muted: #666666;
+    --green: #0F5132; --gold: #C9A227; --cream: #F8F6F2;
+    --link: #0a66c2;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--bg); color: var(--text);
+    line-height: 1.5; min-height: 100vh;
+    padding-top: 24px; padding-bottom: 40px;
+  }
+  .container { max-width: 600px; margin: 0 auto; padding: 0 16px; }
+  
+  .header {
+    text-align: center; margin-bottom: 24px;
+  }
+  .header h1 { font-size: 20px; color: var(--green); }
+  .header p { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
+
+  /* --- Post Preview --- */
+  .post-preview { 
+    background: var(--surface); border-radius: 8px; 
+    overflow: hidden; border: 1px solid var(--border);
+    margin-bottom: 24px;
+  }
+  .post-header {
+    display: flex; align-items: center; gap: 12px; padding: 16px;
+  }
+  .post-avatar {
+    width: 48px; height: 48px; border-radius: 50%;
+    background: var(--green); display: flex; align-items: center;
+    justify-content: center; font-weight: 700; font-size: 18px;
+    color: var(--cream); flex-shrink: 0;
+  }
+  .post-author-name { font-weight: 600; font-size: 14px; color: var(--text); }
+  .post-author-tagline { font-size: 12px; color: var(--text-muted); }
+  .post-time { font-size: 12px; color: var(--text-muted); }
+  .post-body {
+    padding: 0 16px 16px; font-size: 14px;
+    color: var(--text);
+  }
+  .post-image { width: 100%; height: auto; display: block; }
+  .post-actions {
+    display: flex; gap: 24px; padding: 12px 16px;
+    border-top: 1px solid var(--border); color: var(--text-muted); 
+    font-size: 14px; font-weight: 600;
+  }
+
+  /* --- Comments --- */
+  .comments-section {
+    background: var(--surface); border-radius: 8px;
+    border: 1px solid var(--border); padding: 16px;
+  }
+  .comments-title { font-size: 16px; font-weight: 600; margin-bottom: 16px; }
+  
+  .comment-card { margin-bottom: 24px; }
+  .comment-card:last-child { margin-bottom: 0; }
+  .comment-header { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .avatar {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: #e0e0e0; display: flex; align-items: center;
+    justify-content: center; font-weight: 600; font-size: 12px;
+    color: #666; flex-shrink: 0;
+  }
+  .comment-meta { display: flex; flex-direction: column; }
+  .comment-author { font-weight: 600; font-size: 13px; color: var(--text); }
+  .comment-role { font-size: 12px; color: var(--text-muted); }
+  .comment-body { font-size: 13px; color: var(--text); padding-left: 40px; margin-bottom: 8px; }
+  
+  .reply-block {
+    background: var(--bg); border-radius: 0 8px 8px 8px; 
+    padding: 12px; margin-left: 40px; border-left: 3px solid var(--green);
+  }
+  .reply-label {
+    font-size: 11px; font-weight: 600; color: var(--green);
+    margin-bottom: 4px; display: flex; align-items: center; gap: 4px;
+  }
+  .reply-body { font-size: 13px; color: var(--text); }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <h1>CampusKatha Preview</h1>
+    <p>Generated: June 21, 2026 at 07:57 PM IST</p>
+  </div>
+
+  <div class="post-preview">
+    <div class="post-header">
+      <div class="post-avatar">CK</div>
+      <div>
+        <div class="post-author-name">CampusKatha</div>
+        <div class="post-author-tagline">Helping institutes launch campus newspapers</div>
+        <div class="post-time">Just now</div>
+      </div>
+    </div>
+    <div class="post-body">If your students and faculty need to raise an IT ticket just to publish an article in the campus newspaper, you don’t have a training problem—you have a design problem. <br><br>Colleges today</div>
+    <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEBLAEsAAD/7QBAUGhvdG9zaG9wIDMuMAA4QklNBAQAAAAAACQcAm4AGHByb3N0b2NrLXN0dWRpby9WZWN0ZWV6eRwCAAACAAT/4Q6UaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wLwA8P3hwYWNrZXQgYmVnaW49J++7vycgaWQ9J1c1TTBNcENlaGlIenJlU3pOVGN6a2M5ZCc/Pgo8eDp4bXBtZXRhIHhtbG5zOng9J2Fkb2JlOm5zOm1ldGEvJyB4OnhtcHRrPSdJbWFnZTo6RXhpZlRvb2wgMTIuNTcnPgo8cmRmOlJERiB4bWxuczpyZGY9J2h0dHA6Ly93d3cudzMub3JnLzE5OTkvMDIvMjItcmRmLXN5bnRheC1ucyMnPgoKIDxyZGY6RGVzY3JpcHRpb24gcmRmOmFib3V0PScnCiAgeG1sbnM6ZGM9J2h0dHA6Ly9wdXJsLm9yZy9kYy9lbGVtZW50cy8xLjEvJz4KICA8ZGM6Y3JlYXRvcj4KICAgPHJkZjpTZXE+CiAgICA8cmRmOmxpPnByb3N0b2NrLXN0dWRpbzwvcmRmOmxpPgogICA8L3JkZjpTZXE+CiAgPC9kYzpjcmVhdG9yPgogIDxkYzpyaWdodHM+CiAgIDxyZGY6QWx0PgogICAgPHJkZjpsaSB4bWw6bGFuZz0neC1kZWZhdWx0Jz5wcm9zdG9jay1zdHVkaW8vVmVjdGVlenk8L3JkZjpsaT4KICAgPC9yZGY6QWx0PgogIDwvZGM6cmlnaHRzPgogPC9yZGY6RGVzY3JpcHRpb24+CgogPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9JycKICB4bWxuczpwbHVzPSdodHRwOi8vbnMudXNlcGx1cy5vcmcvbGRmL3htcC8xLjAvJz4KICA8cGx1czpMaWNlbnNvcj4KICAgPHJkZjpTZXE+CiAgICA8cmRmOmxpIHJkZjpwYXJzZVR5cGU9J1Jlc291cmNlJz4KICAgICA8cGx1czpMaWNlbnNvclVSTD5odHRwczovL3d3dy52ZWN0ZWV6eS5jb20vcGhvdG8vNjc1MTkzMTctb3Zlci1zaG91bGRlci1zaG90LW9mLXVucmVjb2duaXphYmxlLWJ1c2luZXNzd29tYW4td29ya2luZy1vbi1sYXB0b3Atd2l0aC1ibGFjay1lbXB0eS1zY3JlZW4taGFuZHMtdHlwaW5nLW9uLWNvbXB1dGVyLWtleWJvYXJkLXdoaWxlLXdvcmtpbmctaW4tb2ZmaWNlLWNyb3BwZWQtaW1hZ2U/dXRtX3NvdXJjZT1pcHRjJTI2dXRtX21lZGl1bSUzRGdvb2dsZWltYWdlcyUyNnV0bV9jYW1wYWlnbiUzRGltYWdlPC9wbHVzOkxpY2Vuc29yVVJMPgogICAgPC9yZGY6bGk+CiAgIDwvcmRmOlNlcT4KICA8L3BsdXM6TGljZW5zb3I+CiA8L3JkZjpEZXNjcmlwdGlvbj4KCiA8cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0nJwogIHhtbG5zOnhtcFJpZ2h0cz0naHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL3JpZ2h0cy8nPgogIDx4bXBSaWdodHM6V2ViU3RhdGVtZW50Pmh0dHBzOi8vd3d3LnZlY3RlZXp5LmNvbS9saWNlbnNpbmc8L3htcFJpZ2h0czpXZWJTdGF0ZW1lbnQ+CiA8L3JkZjpEZXNjcmlwdGlvbj4KPC9yZGY6UkRGPgo8L3g6eG1wbWV0YT4KICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAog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" alt="Post banner" class="post-image">
+    <div class="post-actions">
+      <span>Like</span><span>Comment</span><span>Repost</span><span>Send</span>
+    </div>
+  </div>
+
+  <div class="comments-section">
+    <div class="comments-title">Engagement Replies (8)</div>
+    
+        <div class="comment-card">
+          <div class="comment-header">
+            <div class="avatar">DP</div>
+            <div class="comment-meta">
+              <span class="comment-author">Dr. Priya Sharma</span>
+              <span class="comment-role">Dean of Academics, JECRC University</span>
+              <span class="comment-time">2h ago</span>
+            </div>
+          </div>
+          <div class="comment-body">This is exactly what we&#x27;ve been struggling with. Our campus newsletter hasn&#x27;t been consistent for years. How does CampusKatha help with editorial continuity?</div>
+          <div class="reply-block">
+            <div class="reply-label">CampusKatha Reply</div>
+            <div class="reply-body">Thank you for sharing your experience, Dr. Sharma, and for highlighting the importance of consistency for J</div>
+          </div>
+        </div>
+
+        <div class="comment-card">
+          <div class="comment-header">
+            <div class="avatar">RM</div>
+            <div class="comment-meta">
+              <span class="comment-author">Rajesh Mehta</span>
+              <span class="comment-role">Faculty Coordinator, NIT Patna</span>
+              <span class="comment-time">5h ago</span>
+            </div>
+          </div>
+          <div class="comment-body">Interesting perspective! We recently started a student-run paper but the quality is inconsistent. Any tips for maintaining editorial standards?</div>
+          <div class="reply-block">
+            <div class="reply-label">CampusKatha Reply</div>
+            <div class="reply-body">Thank you for sharing your experience, Rajesh. Inconsistent quality is a common challenge for newly established</div>
+          </div>
+        </div>
+
+        <div class="comment-card">
+          <div class="comment-header">
+            <div class="avatar">AI</div>
+            <div class="comment-meta">
+              <span class="comment-author">Ananya Iyer</span>
+              <span class="comment-role">Student Editor, IIT Bombay Insight</span>
+              <span class="comment-time">1d ago</span>
+            </div>
+          </div>
+          <div class="comment-body">This resonates so much! Our campus paper struggles to get administration buy-in. They see it as a distraction, not an asset.</div>
+          <div class="reply-block">
+            <div class="reply-label">CampusKatha Reply</div>
+            <div class="reply-body">Ananya, it&#x27;s a very common experience for student editors at institutions like IIT Bombay Insight to navigate</div>
+          </div>
+        </div>
+
+        <div class="comment-card">
+          <div class="comment-header">
+            <div class="avatar">PK</div>
+            <div class="comment-meta">
+              <span class="comment-author">Prof. K. Venkataraman</span>
+              <span class="comment-role">Director, IIIT Hyderabad</span>
+              <span class="comment-time">3h ago</span>
+            </div>
+          </div>
+          <div class="comment-body">We invested in a digital bulletin board but student engagement dropped after the first month. The problem isn&#x27;t technology -- it&#x27;s editorial strategy.</div>
+          <div class="reply-block">
+            <div class="reply-label">CampusKatha Reply</div>
+            <div class="reply-body">Thank you for sharing your experience with the digital bulletin board at IIIT Hyderabad, Professor Venkatar</div>
+          </div>
+        </div>
+
+        <div class="comment-card">
+          <div class="comment-header">
+            <div class="avatar">MN</div>
+            <div class="comment-meta">
+              <span class="comment-author">Meera Nair</span>
+              <span class="comment-role">Media Club President, Christ University</span>
+              <span class="comment-time">7h ago</span>
+            </div>
+          </div>
+          <div class="comment-body">Can you share more about how campus newspapers can go beyond announcements and actually drive a community culture?</div>
+          <div class="reply-block">
+            <div class="reply-label">CampusKatha Reply</div>
+            <div class="reply-body">Meera, it&#x27;s insightful of you, as Media Club President at Christ University, to highlight the</div>
+          </div>
+        </div>
+
+        <div class="comment-card">
+          <div class="comment-header">
+            <div class="avatar">SJ</div>
+            <div class="comment-meta">
+              <span class="comment-author">Siddharth Joshi</span>
+              <span class="comment-role">Marketing Head, Amity University</span>
+              <span class="comment-time">12h ago</span>
+            </div>
+          </div>
+          <div class="comment-body">Branding through student voices is underrated. We&#x27;ve seen a 30% increase in alumni engagement since launching our campus paper.</div>
+          <div class="reply-block">
+            <div class="reply-label">CampusKatha Reply</div>
+            <div class="reply-body">Siddharth, it&#x27;s wonderful to hear how Amity University has leveraged student voices for branding,</div>
+          </div>
+        </div>
+
+        <div class="comment-card">
+          <div class="comment-header">
+            <div class="avatar">DF</div>
+            <div class="comment-meta">
+              <span class="comment-author">Dr. Fatima Khan</span>
+              <span class="comment-role">Vice Chancellor, Jamia Millia Islamia</span>
+              <span class="comment-time">2d ago</span>
+            </div>
+          </div>
+          <div class="comment-body">How do you handle sensitive topics in a campus newspaper? We worry about editorial control vs. student freedom of expression.</div>
+          <div class="reply-block">
+            <div class="reply-label">CampusKatha Reply</div>
+            <div class="reply-body">Thank you for sharing this vital concern, Dr. Khan. Balancing editorial control with student freedom of expression</div>
+          </div>
+        </div>
+
+        <div class="comment-card">
+          <div class="comment-header">
+            <div class="avatar">VP</div>
+            <div class="comment-meta">
+              <span class="comment-author">Vikram Patel</span>
+              <span class="comment-role">EdTech Consultant, Deloitte India</span>
+              <span class="comment-time">4h ago</span>
+            </div>
+          </div>
+          <div class="comment-body">Great insight. Most edtech products focus on classrooms but ignore the communication layer. Campus media is a huge untapped space.</div>
+          <div class="reply-block">
+            <div class="reply-label">CampusKatha Reply</div>
+            <div class="reply-body">Thank you for sharing your perspective, Vikram. You&#x27;ve pinpointed a crucial gap where many edtech</div>
+          </div>
+        </div>
+  </div>
+</div>
+
+</body>
+</html>

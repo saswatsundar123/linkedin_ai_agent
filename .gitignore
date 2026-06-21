@@ -1,0 +1,32 @@
+# === Environment & Secrets ===
+.env
+linkedin_state.json
+
+# === Python ===
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+
+# === Virtual Environments ===
+venv/
+.venv/
+
+# === Generated Assets (keep .gitkeep stubs) ===
+assets/generated/**
+!assets/generated/.gitkeep
+!assets/generated/screenshots/
+!assets/generated/screenshots/.gitkeep
+
+# === Post History ===
+post_history.json
+
+# === Playwright Browser Binaries ===
+playwright/.cache/
+ms-playwright/
+
+# === IDE Files ===
+.vscode/
+.idea/
