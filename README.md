@@ -1,6 +1,6 @@
 # CampusKatha LinkedIn Agentic Manager
 
-An autonomous AI-powered LinkedIn content manager that researches trending education topics, generates branded posts, and publishes them to a company page — all without human intervention.
+An autonomous AI-powered content staging pipeline that researches trending education topics, generates branded posts, drafts tailored engagement replies, and compiles a production-grade simulation dashboard.
 
 Built as a Capstone Project using multi-agent architecture with Google Gemini.
 
@@ -9,9 +9,8 @@ Built as a Capstone Project using multi-agent architecture with Google Gemini.
 ```mermaid
 graph LR
     A[Research Agent] --> B[Content Agent]
-    B --> C{Publisher}
-    C -->|Browser Mode| D[Playwright Agent]
-    C -->|API Mode| E[LinkedIn API Agent]
+    B --> C[Engagement Agent]
+    C --> D[HTML Feed Preview]
     B --> F[Quality Gate]
     F -->|Fail| B
 ```
@@ -22,17 +21,16 @@ graph LR
 |---|---|
 | **Research Agent** | Scrapes Google News RSS + education sites, selects content pillar, synthesizes brief via Gemini |
 | **Content Agent** | Generates LinkedIn post text with quality gate loop (max 3 attempts), handles image generation with fallback |
-| **Publisher Agent** | Posts to LinkedIn via Playwright browser automation OR LinkedIn API |
-| **Orchestrator** | Coordinates the pipeline and saves post history |
+| **Engagement Agent** | Reads a set of mock comments and drafts hyper-tailored, professional replies for community management |
+| **Orchestrator** | Coordinates the 3-stage pipeline and saves post history |
 
 ## Quick Start
 
 ### 1. Clone & Install
 ```bash
-git clone https://github.com/your-username/campuskatha-linkedin-manager.git
-cd campuskatha-linkedin-manager
+git clone https://github.com/saswatsundar123/linkedin_ai_agent.git
+cd linkedin_ai_agent
 pip install -r requirements.txt
-playwright install --with-deps chromium
 ```
 
 ### 2. Configure
@@ -44,78 +42,43 @@ cp .env.example .env
 Required environment variables:
 - `GEMINI_API_KEY` — Google Gemini API key (for text generation)
 - `IMAGE_GEMINI_API_KEY` — Separate Gemini key for image generation
+- `FALLBACK_GEMINI_API_KEY` — Backup key to prevent rate limit failures
 - `LINKEDIN_ORGANIZATION_SLUG` — Your company page slug or numeric ID (e.g., `117114391`)
 
-### 3. Authenticate with LinkedIn
-
-**For Browser Mode (default):**
+### 3. Run Pipeline
 ```bash
-python login_setup.py
-```
-This opens a visible browser. Log into LinkedIn manually, then press ENTER. Your session cookies are saved to `linkedin_state.json`.
-
-**For API Mode (if you have LinkedIn API access):**
-Set these in `.env`:
-```env
-PUBLISHER_MODE=api
-LINKEDIN_ACCESS_TOKEN=your_oauth2_token
-```
-
-### 4. Run
-```bash
-# Dry run (no actual posting)
-python app.py --dry-run
-
-# Live run (visible browser for debugging)
-# Set HEADLESS=false in .env first
-python app.py
-
-# Production run (headless)
-# Set DRY_RUN=false and HEADLESS=true in .env
 python app.py
 ```
+This will run the entire architecture locally and instantly generate `simulated_feed_preview.html` with your new post and engagement replies!
 
-## Production Deployment (GitHub Actions)
+## Simulated Feed Preview
 
-The included workflow runs the agent daily at **9:00 AM IST**.
+Rather than posting fragile browser automation, this project embraces an **Enterprise-Grade Staging Workflow**. Running the pipeline generates a local, portable HTML file (`simulated_feed_preview.html`) that simulates a live LinkedIn feed.
 
-### Setup GitHub Secrets
-
-| Secret | Value |
-|---|---|
-| `GEMINI_API_KEY` | Your primary Gemini API key |
-| `FALLBACK_GEMINI_API_KEY` | Backup Gemini API key |
-| `IMAGE_GEMINI_API_KEY` | Gemini key for image generation |
-| `LINKEDIN_ORGANIZATION_SLUG` | Company page slug or numeric ID |
-| `LINKEDIN_STATE_B64` | Base64-encoded `linkedin_state.json` |
-
-To generate `LINKEDIN_STATE_B64` (PowerShell):
-```powershell
-[Convert]::ToBase64String([IO.File]::ReadAllBytes('linkedin_state.json'))
-```
-
-### Manual Trigger
-Go to **Actions** > **CampusKatha Agentic Manager Daily Run** > **Run workflow**
+It includes:
+1. The correctly formatted post text (preserving all spacing)
+2. The auto-generated banner image
+3. The mock community comments paired with the Engagement Agent's auto-replies.
 
 ## Project Structure
 
-```
+```text
 .
-├── app.py                    # Entry point
+├── app.py                    # Entry point & HTML Preview Compiler
 ├── config/
 │   └── settings.py           # Environment config loader
 ├── agents/
 │   ├── orchestrator.py       # Pipeline coordinator
 │   ├── research_agent.py     # News scraping + topic selection
 │   ├── content_agent.py      # Post generation + quality gate
-│   ├── publisher_agent.py    # Playwright browser publisher
-│   └── api_publisher_agent.py # LinkedIn API publisher (alternative)
+│   └── engagement_agent.py   # Tailored reply generator
+├── data/
+│   └── mock_comments.json    # Source data for the Engagement Agent
 ├── ideas.md                  # Content pillars & topic bank
 ├── post_history.json         # Auto-maintained post log
-├── login_setup.py            # One-time LinkedIn auth setup
 ├── image for fallback/       # Categorized fallback images by pillar
 ├── .github/workflows/
-│   └── run-agent.yml         # Daily CI/CD pipeline
+│   └── run-agent.yml         # CI/CD Workflow (Manual Dispatch)
 └── .env.example              # Template for environment variables
 ```
 
